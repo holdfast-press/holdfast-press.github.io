@@ -8,7 +8,7 @@ const checkOnly = process.argv.includes('--check');
 
 const pages = [
   {
-    source: 'books/the-keepers/00-prologue.md',
+    source: 'books/what-the-stones-remember/00-prologue.md',
     template: 'content-templates/the-keepers/prologue.md.tmpl',
     output: 'src/pages/the-keepers/prologue.md',
     heading: '## Prologue: Embers',
@@ -16,7 +16,7 @@ const pages = [
     trailingNote: /^\*Document version .+\*$/,
   },
   {
-    source: 'books/the-keepers/01-chapter-01.md',
+    source: 'books/what-the-stones-remember/01-chapter-01.md',
     template: 'content-templates/the-keepers/chapter-one.md.tmpl',
     output: 'src/pages/the-keepers/chapter-one.md',
     heading: '## Chapter One — Bar Tab at the Marriott',
@@ -50,7 +50,13 @@ function expect(lines, expected, source) {
 
 function extractPublicBody(raw, page) {
   const { frontmatter, body } = splitFrontmatter(raw, page.source);
-  for (const required of ['storylark:', 'type: chapter', 'book: the-keepers', 'publish: true']) {
+  for (const required of [
+    'series: the-keepers',
+    'storylark:',
+    'type: chapter',
+    'book: what-the-stones-remember',
+    'publish: true',
+  ]) {
     if (!frontmatter.includes(required)) fail(`${page.source} is missing ${JSON.stringify(required)}.`);
   }
 
