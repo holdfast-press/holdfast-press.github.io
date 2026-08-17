@@ -6,6 +6,11 @@ node_modules/
 
 # Astro generated types
 .astro/
+.content/
+
+# Generated from the canonical private content repository at build time.
+src/pages/the-keepers/prologue.md
+src/pages/the-keepers/chapter-one.md
 
 # OS
 .DS_Store

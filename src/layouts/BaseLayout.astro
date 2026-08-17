@@ -36,12 +36,14 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@holdfastpress" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(ogImage, Astro.site)} />
 
     <title>{fullTitle}</title>
 
@@ -117,6 +119,8 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
           <a href="/app">StoryReader</a>
           <span aria-hidden="true">·</span>
           <a href="/about">About</a>
+          <span aria-hidden="true">·</span>
+          <a href="/snerfs">Snerfs?</a>
           <span aria-hidden="true">·</span>
           <a href="https://x.com/holdfastpress" rel="noopener noreferrer" target="_blank">@holdfastpress</a>
         </nav>

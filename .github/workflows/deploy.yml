@@ -16,7 +16,16 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout website
+        uses: actions/checkout@v4
+
+      - name: Checkout canonical Holdfast content
+        uses: actions/checkout@v4
+        with:
+          repository: holdfast-press/holdfast-content
+          ssh-key: ${{ secrets.HOLDFAST_CONTENT_SSH_KEY }}
+          persist-credentials: false
+          path: .content/holdfast-content
 
       - uses: actions/setup-node@v4
         with:
@@ -28,6 +37,8 @@ jobs:
 
       - name: Build site
         run: npm run build
+        env:
+          HOLDFAST_CONTENT_DIR: ${{ github.workspace }}/.content/holdfast-content
 
       - name: Deploy to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4

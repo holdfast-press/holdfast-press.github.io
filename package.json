@@ -3,8 +3,10 @@
   "type": "module",
   "version": "1.0.0",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "sync:content": "node scripts/sync-content.mjs",
+    "check:content": "node scripts/sync-content.mjs --check",
+    "dev": "npm run sync:content && astro dev",
+    "build": "npm run sync:content && astro build",
     "preview": "astro preview"
   },
   "dependencies": {

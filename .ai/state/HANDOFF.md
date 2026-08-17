@@ -8,9 +8,9 @@
 
 ## Last session
 
-- **What changed and why:** Initial multi-model scaffold onboarding (AGENTS.md, CLAUDE.md shim, Codex/Copilot config, .mcp.json, .ai/ workspace).
-- **Files touched:** AGENTS.md, CLAUDE.md, .codex/config.toml, .github/copilot-instructions.md, .mcp.json, .ai/*
-- **Commands / tests run and results:** N/A - scaffold only
-- **Branch:** main — committed: yes — pushed: no
-- **Blockers:** None
-- **Exact next steps:** Fill in .ai/memory/PROJECT_CONTEXT.md and .ai/memory/COMMANDS.md with real repo-specific detail.
+- **What changed and why:** Added the repository intent, changed manuscript pages to generated build artifacts sourced from private `holdfast-content`, added the original `/snerfs` easter-egg page and artwork, and taught the GitHub Pages workflow to check out canonical content read-only at build time.
+- **Files touched:** `repo-intent.md`, `.github/workflows/deploy.yml`, `.gitignore`, `package.json`, `scripts/sync-content.mjs`, `content-templates/`, `src/layouts/BaseLayout.astro`, `src/pages/snerfs.astro`, `public/images/snerfs-hero.png`, and removal of the two formerly tracked duplicate manuscript pages.
+- **Commands / tests run and results:** `npm run build` passes and generates seven routes, including both manuscript routes and `/snerfs`. Prologue output uses the same canonical prose; Chapter One now correctly reflects the newer canonical manuscript in `holdfast-content`, so it intentionally differs from the stale public-site copy.
+- **Branch:** main — committed: no — pushed: no
+- **Blockers:** The Holdfast GitHub organization currently disables repository deploy keys. The generated key cannot be attached read-only to `holdfast-content`, so pushing now would make the production build fail. An organization owner must enable deploy keys or provide a Contents: Read GitHub App installed only on `holdfast-content`.
+- **Exact next steps:** Establish the repository-scoped read-only credential, test the GitHub Actions checkout/build, then publish this commit. Cloudflare's account migration is separate because this site is hosted by GitHub Pages; preserve its DNS records exactly during the zone transfer.
