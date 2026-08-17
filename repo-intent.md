@@ -31,11 +31,16 @@ Material that belongs here includes:
 - **`holdfast-content`** — private source of truth for story content consumed during the site build
 - **`holdfast-studio`** — private project-management and creative working repository
 - **`the-keepers`** — legacy combined workspace being migrated
-- **`storyreader-holdfast`** — legacy reader application; it remains separate and unchanged until its replacement is verified
+- **`storylark-holdfast`** — replacement reader deployment consuming the same canonical content
+- **`storyreader-holdfast`** — unchanged legacy rollback application
 
 ## Content checkout
 
-The GitHub Pages workflow checks out `holdfast-content` into `.content/holdfast-content` with a read-only SSH deploy key. `scripts/sync-content.mjs` combines the canonical manuscript with site-owned presentation metadata before Astro builds. The generated Markdown under `src/pages/the-keepers/` is not a second editable source.
+The GitHub Pages workflow checks out `holdfast-content` into
+`.content/holdfast-content` with a fine-grained token scoped to that repository
+and Contents: Read. `scripts/sync-content.mjs` combines the canonical manuscript
+with site-owned presentation metadata before Astro builds. The generated
+Markdown under `src/pages/the-keepers/` is not a second editable source.
 
 ## Filename style
 
