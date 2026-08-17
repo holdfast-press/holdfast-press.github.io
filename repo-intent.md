@@ -36,3 +36,10 @@ Material that belongs here includes:
 ## Content checkout
 
 The GitHub Pages workflow checks out `holdfast-content` into `.content/holdfast-content` with a read-only SSH deploy key. `scripts/sync-content.mjs` combines the canonical manuscript with site-owned presentation metadata before Astro builds. The generated Markdown under `src/pages/the-keepers/` is not a second editable source.
+
+## Filename style
+
+Use lowercase kebab-case for descriptive documents and assets. Do not create
+new all-caps project filenames. Preserve exact conventional names only where a
+tool or platform requires them, such as `AGENTS.md`, `CLAUDE.md`, `README.md`,
+`SKILL.md`, the governed `.ai/` workspace files, and GitHub Pages `CNAME`.
