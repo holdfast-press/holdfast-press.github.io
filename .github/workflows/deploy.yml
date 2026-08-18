@@ -28,6 +28,7 @@ jobs:
         with:
           repository: holdfast-press/holdfast-content
           token: ${{ secrets.HOLDFAST_CONTENT_TOKEN }}
+          ref: main
           persist-credentials: false
           path: .content/holdfast-content
 
