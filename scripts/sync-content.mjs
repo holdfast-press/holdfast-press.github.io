@@ -1,5 +1,5 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname, join, resolve } from 'node:path';
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
@@ -24,12 +24,43 @@ const pages = [
   },
 ];
 
+const contentDrivenBooks = [
+  {
+    id: 'killer-snerfs',
+    metadata: 'books/killer-snerfs/book.json',
+    assets: [
+      { field: 'coverSource', outputDir: 'public/images/snerfs' },
+      { field: 'landing.heroSource', outputDir: 'public/images/snerfs' },
+    ],
+  },
+];
+
 function fail(message) {
   throw new Error(`Holdfast content sync: ${message}`);
 }
 
 function normalize(text) {
   return text.replace(/\r\n/g, '\n');
+}
+
+function nestedValue(object, path) {
+  return path.split('.').reduce((value, key) => value?.[key], object);
+}
+
+function contentAssetPath(relative, source) {
+  if (typeof relative !== 'string' || !relative || relative.includes('..')) {
+    fail(`${source} must name an asset beneath public/.`);
+  }
+  return join(contentRoot, 'public', relative);
+}
+
+async function filesMatch(left, right) {
+  try {
+    const [leftBytes, rightBytes] = await Promise.all([readFile(left), readFile(right)]);
+    return leftBytes.equals(rightBytes);
+  } catch {
+    return false;
+  }
 }
 
 function splitFrontmatter(text, source) {
@@ -107,6 +138,31 @@ for (const page of pages) {
     await mkdir(dirname(outputPath), { recursive: true });
     await writeFile(outputPath, rendered, 'utf8');
     console.log(`${page.source} -> ${page.output}`);
+  }
+}
+
+for (const book of contentDrivenBooks) {
+  const metadataPath = join(contentRoot, book.metadata);
+  const metadata = JSON.parse(await readFile(metadataPath, 'utf8'));
+  if (metadata.id !== book.id) fail(`${book.metadata} must use id ${book.id}.`);
+
+  for (const asset of book.assets) {
+    const assetRelative = nestedValue(metadata, asset.field);
+    const sourcePath = contentAssetPath(assetRelative, `${book.metadata}:${asset.field}`);
+    const outputPath = join(repoRoot, asset.outputDir, basename(assetRelative));
+
+    if (checkOnly) {
+      if (!(await filesMatch(sourcePath, outputPath))) {
+        console.error(`${relative(repoRoot, outputPath)} is not synchronized with ${assetRelative}.`);
+        failed = true;
+      } else {
+        console.log(`${relative(repoRoot, outputPath)}: synchronized`);
+      }
+    } else {
+      await mkdir(dirname(outputPath), { recursive: true });
+      await copyFile(sourcePath, outputPath);
+      console.log(`${assetRelative} -> ${relative(repoRoot, outputPath)}`);
+    }
   }
 }
 

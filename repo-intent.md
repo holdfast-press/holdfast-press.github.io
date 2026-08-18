@@ -6,9 +6,10 @@
 
 `holdfast-press.github.io` is the public-facing Holdfast Press website. It is built with Astro and published through GitHub Pages.
 
-It also contains the intentionally lightweight `/snerfs` easter-egg landing
-page. Snerfs are original Holdfast characters; this is not a separate content
-repository or a production book project yet.
+It also presents the `/snerfs` landing page for the original `Killer Snerfs`
+integration-test book. The page reads its metadata, sample chapter, and artwork
+from `holdfast-content` during each build; this repository contains only its
+presentation and integration code.
 
 Material that belongs here includes:
 
@@ -38,9 +39,15 @@ Material that belongs here includes:
 
 The GitHub Pages workflow checks out `holdfast-content` into
 `.content/holdfast-content` with a fine-grained token scoped to that repository
-and Contents: Read. `scripts/sync-content.mjs` combines the canonical manuscript
-with site-owned presentation metadata before Astro builds. The generated
-Markdown under `src/pages/the-keepers/` is not a second editable source.
+and Contents: Read. `scripts/sync-content.mjs` combines canonical manuscripts
+with site-owned presentation metadata and stages content-owned web assets before
+Astro builds. The generated Markdown under `src/pages/the-keepers/` and Snerfs
+assets under `public/images/snerfs/` are not second editable sources.
+
+The workflow runs on website-code pushes and on the
+`holdfast-content-updated` repository event sent automatically by the canonical
+content repository. A content-only commit therefore rebuilds the public site
+without a manual deployment.
 
 ## Filename style
 
